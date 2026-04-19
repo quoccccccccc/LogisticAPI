@@ -22,6 +22,47 @@ namespace LogisticAPI.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("LogisticsAPI.Models.AddressBook", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AddressDetail")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ContactName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("DistrictId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsDefault")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("PhoneNumber")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DistrictId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("AddressBooks");
+                });
+
             modelBuilder.Entity("LogisticsAPI.Models.District", b =>
                 {
                     b.Property<int>("Id")
@@ -44,6 +85,41 @@ namespace LogisticAPI.Migrations
                     b.ToTable("Districts");
                 });
 
+            modelBuilder.Entity("LogisticsAPI.Models.Notification", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsRead")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Message")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("OrderId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Notifications");
+                });
+
             modelBuilder.Entity("LogisticsAPI.Models.Order", b =>
                 {
                     b.Property<int>("Id")
@@ -53,17 +129,33 @@ namespace LogisticAPI.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<decimal>("COD")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
+                    b.Property<int?>("CreatedBy")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("DeletedBy")
+                        .HasColumnType("int");
+
                     b.Property<DateTime?>("DeliveredAt")
                         .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
 
                     b.Property<string>("ReceiverAddress")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("ReceiverDistrictId")
+                        .HasColumnType("int");
 
                     b.Property<string>("ReceiverName")
                         .IsRequired()
@@ -76,6 +168,9 @@ namespace LogisticAPI.Migrations
                     b.Property<string>("SenderAddress")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("SenderDistrictId")
+                        .HasColumnType("int");
 
                     b.Property<string>("SenderName")
                         .IsRequired()
@@ -92,11 +187,28 @@ namespace LogisticAPI.Migrations
                         .HasColumnType("int");
 
                     b.Property<decimal>("TotalAmount")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("UpdatedBy")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CreatedBy");
+
+                    b.HasIndex("DeletedBy");
+
+                    b.HasIndex("ReceiverDistrictId");
+
+                    b.HasIndex("SenderDistrictId");
+
                     b.HasIndex("ServiceTypeId");
+
+                    b.HasIndex("UpdatedBy");
 
                     b.ToTable("Orders");
                 });
@@ -126,6 +238,7 @@ namespace LogisticAPI.Migrations
                         .HasColumnType("int");
 
                     b.Property<decimal>("Value")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<double>("Weight")
@@ -166,9 +279,14 @@ namespace LogisticAPI.Migrations
                     b.Property<int>("Status")
                         .HasColumnType("int");
 
+                    b.Property<int?>("WarehouseId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.HasIndex("OrderId");
+
+                    b.HasIndex("WarehouseId");
 
                     b.ToTable("OrderLogs");
                 });
@@ -270,12 +388,20 @@ namespace LogisticAPI.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<decimal>("BasePrice")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int?>("FromProvinceId")
                         .HasColumnType("int");
 
                     b.Property<decimal>("PricePerKg")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<int>("ServiceTypeId")
@@ -284,9 +410,19 @@ namespace LogisticAPI.Migrations
                     b.Property<int?>("ToProvinceId")
                         .HasColumnType("int");
 
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
                     b.HasKey("Id");
 
+                    b.HasIndex("FromProvinceId");
+
                     b.HasIndex("ServiceTypeId");
+
+                    b.HasIndex("ToProvinceId");
 
                     b.ToTable("ShippingRates");
                 });
@@ -298,6 +434,9 @@ namespace LogisticAPI.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AvatarUrl")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("FullName")
                         .IsRequired()
@@ -323,6 +462,50 @@ namespace LogisticAPI.Migrations
                     b.HasIndex("RoleId");
 
                     b.ToTable("Users");
+                });
+
+            modelBuilder.Entity("LogisticsAPI.Models.UserProduct", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<decimal>("DefaultValue")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<double>("Height")
+                        .HasColumnType("float");
+
+                    b.Property<string>("ImageUrl")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<double>("Length")
+                        .HasColumnType("float");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.Property<double>("Weight")
+                        .HasColumnType("float");
+
+                    b.Property<double>("Width")
+                        .HasColumnType("float");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("UserProducts");
                 });
 
             modelBuilder.Entity("LogisticsAPI.Models.Warehouse", b =>
@@ -351,6 +534,25 @@ namespace LogisticAPI.Migrations
                     b.ToTable("Warehouses");
                 });
 
+            modelBuilder.Entity("LogisticsAPI.Models.AddressBook", b =>
+                {
+                    b.HasOne("LogisticsAPI.Models.District", "District")
+                        .WithMany()
+                        .HasForeignKey("DistrictId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("LogisticsAPI.Models.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("District");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("LogisticsAPI.Models.District", b =>
                 {
                     b.HasOne("LogisticsAPI.Models.Province", "Province")
@@ -362,15 +564,63 @@ namespace LogisticAPI.Migrations
                     b.Navigation("Province");
                 });
 
+            modelBuilder.Entity("LogisticsAPI.Models.Notification", b =>
+                {
+                    b.HasOne("LogisticsAPI.Models.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("LogisticsAPI.Models.Order", b =>
                 {
+                    b.HasOne("LogisticsAPI.Models.User", "Creator")
+                        .WithMany()
+                        .HasForeignKey("CreatedBy")
+                        .OnDelete(DeleteBehavior.NoAction);
+
+                    b.HasOne("LogisticsAPI.Models.User", "Deleter")
+                        .WithMany()
+                        .HasForeignKey("DeletedBy")
+                        .OnDelete(DeleteBehavior.NoAction);
+
+                    b.HasOne("LogisticsAPI.Models.District", "ReceiverDistrict")
+                        .WithMany()
+                        .HasForeignKey("ReceiverDistrictId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("LogisticsAPI.Models.District", "SenderDistrict")
+                        .WithMany()
+                        .HasForeignKey("SenderDistrictId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
                     b.HasOne("LogisticsAPI.Models.ServiceType", "ServiceType")
                         .WithMany()
                         .HasForeignKey("ServiceTypeId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("LogisticsAPI.Models.User", "Updater")
+                        .WithMany()
+                        .HasForeignKey("UpdatedBy")
+                        .OnDelete(DeleteBehavior.NoAction);
+
+                    b.Navigation("Creator");
+
+                    b.Navigation("Deleter");
+
+                    b.Navigation("ReceiverDistrict");
+
+                    b.Navigation("SenderDistrict");
+
                     b.Navigation("ServiceType");
+
+                    b.Navigation("Updater");
                 });
 
             modelBuilder.Entity("LogisticsAPI.Models.OrderItem", b =>
@@ -392,7 +642,13 @@ namespace LogisticAPI.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("LogisticsAPI.Models.Warehouse", "Warehouse")
+                        .WithMany()
+                        .HasForeignKey("WarehouseId");
+
                     b.Navigation("Order");
+
+                    b.Navigation("Warehouse");
                 });
 
             modelBuilder.Entity("LogisticsAPI.Models.ShipperAssignment", b =>
@@ -406,7 +662,7 @@ namespace LogisticAPI.Migrations
                     b.HasOne("LogisticsAPI.Models.User", "Shipper")
                         .WithMany("Assignments")
                         .HasForeignKey("ShipperId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Order");
@@ -416,13 +672,27 @@ namespace LogisticAPI.Migrations
 
             modelBuilder.Entity("LogisticsAPI.Models.ShippingRate", b =>
                 {
+                    b.HasOne("LogisticsAPI.Models.Province", "FromProvince")
+                        .WithMany()
+                        .HasForeignKey("FromProvinceId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("LogisticsAPI.Models.ServiceType", "ServiceType")
                         .WithMany("ShippingRates")
                         .HasForeignKey("ServiceTypeId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("LogisticsAPI.Models.Province", "ToProvince")
+                        .WithMany()
+                        .HasForeignKey("ToProvinceId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("FromProvince");
+
                     b.Navigation("ServiceType");
+
+                    b.Navigation("ToProvince");
                 });
 
             modelBuilder.Entity("LogisticsAPI.Models.User", b =>
@@ -434,6 +704,17 @@ namespace LogisticAPI.Migrations
                         .IsRequired();
 
                     b.Navigation("Role");
+                });
+
+            modelBuilder.Entity("LogisticsAPI.Models.UserProduct", b =>
+                {
+                    b.HasOne("LogisticsAPI.Models.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("LogisticsAPI.Models.Warehouse", b =>

@@ -1,4 +1,4 @@
-﻿namespace LogisticsAPI.DTOs
+﻿namespace LogisticAPI.Controllers
 {
     public class CreateOrderDto
     {
@@ -24,7 +24,7 @@
     public class CreateOrderItemDto
     {
         public string ProductName { get; set; }
-        public int Quantity { get; set; }
+        public int Quantity { get; set; }   
         public double Weight { get; set; }
         public double Length { get; set; }
         public double Width { get; set; }

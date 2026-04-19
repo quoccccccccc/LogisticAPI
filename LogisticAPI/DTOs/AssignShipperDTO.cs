@@ -1,6 +1,6 @@
 ﻿namespace LogisticsAPI.DTOs
 {
-    public class AssignShipperDTO
+    public class AssignShipperDto
     {
         public int OrderId { get; set; }
         public int ShipperId { get; set; }

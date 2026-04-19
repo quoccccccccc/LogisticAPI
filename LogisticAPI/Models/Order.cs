@@ -24,6 +24,22 @@
         public int ServiceTypeId { get; set; }
 
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+        public int? CreatedBy { get; set; } // SỬA: string? -> int?
+
+        public DateTime? UpdatedAt { get; set; }
+        public int? UpdatedBy { get; set; } // SỬA: string? -> int?
+
+        public bool IsDeleted { get; set; } = false;
+        public DateTime? DeletedAt { get; set; }
+        public int? DeletedBy { get; set; } // SỬA: string? -> int?
+
+        // Thuộc tính điều hướng giữ nguyên
+        public virtual User Creator { get; set; }
+        public virtual User Updater { get; set; }
+        public virtual User Deleter { get; set; }
+
+        // Thêm các thuộc tính điều hướng này vào class Order
+        
         public DateTime? DeliveredAt { get; set; }
 
         // Các mối quan hệ khác
